@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gavalter.store/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gavalter.store/shop</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gavalter.store/products/y-750</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gavalter.store/about</loc><priority>0.6</priority></url>
+  <url><loc>https://gavalter.store/contact</loc><priority>0.8</priority></url>
+  <url><loc>https://gavalter.store/support</loc><priority>0.5</priority></url>
+  <url><loc>https://gavalter.store/agents</loc><priority>0.4</priority></url>
+  <url><loc>https://gavalter.store/shipping</loc><priority>0.4</priority></url>
+  <url><loc>https://gavalter.store/returns</loc><priority>0.4</priority></url>
+  <url><loc>https://gavalter.store/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://gavalter.store/terms</loc><priority>0.3</priority></url>
+</urlset>

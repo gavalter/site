@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48">
+  <rect width="200" height="48" fill="none"/>
+  <text x="4" y="24" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#0E1A2B">GAVALTER</text>
+  <text x="4" y="40" font-family="Inter, sans-serif" font-size="9" font-weight="500" fill="#5C7290" letter-spacing="2">INDUSTRIAL SUPPLIES</text>
+  <rect x="0" y="0" width="3" height="48" fill="#D98A3D"/>
+</svg>
