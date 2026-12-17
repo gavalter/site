@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>GAVALTER Mind</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  :root { --navy:#10243a; --navy2:#1c3a58; --gold:#c69a45; --cream:#faf6ee; --ink:#1f2d3d; --mute:#5b6b7c; --line:#d9dee5; --red:#b3261e; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:3px solid var(--gold); }
+  header b { letter-spacing:.06em; font-size:18px; } header small { display:block; font-size:11px; letter-spacing:.14em; opacity:.8; }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; }
+  h2 { margin:0 0 8px; font-size:18px; color:var(--navy); }
+  label { display:block; font-size:13px; font-weight:600; margin:12px 0 4px; color:var(--navy); }
+  input,select,textarea { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; color:var(--ink); }
+  textarea { min-height:110px; resize:vertical; }
+  button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:11px 16px; cursor:pointer; }
+  .primary { background:var(--gold); color:var(--navy); } .primary:disabled { opacity:.55; }
+  .ghost { background:transparent; color:var(--navy); border:1px solid var(--line); }
+  header .ghost { color:#fff; border-color:rgba(255,255,255,.35); padding:7px 12px; font-size:14px; }
+  .danger { background:transparent; color:var(--red); border:1px solid #f0c9c6; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; } .tabs button { flex:1; background:#fff; border:1px solid var(--line); color:var(--navy); }
+  .tabs button.on { background:var(--navy); color:#fff; }
+  .tag { display:inline-block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; background:#fbf5e8; color:#8a6a20; border-radius:999px; padding:2px 10px; margin-right:6px; }
+  .body { white-space:pre-wrap; margin:8px 0 12px; font-size:15px; }
+  .err { color:var(--red); font-size:14px; margin-top:10px; } .note { color:var(--mute); font-size:13px; }
+  .banner { background:#fbf5e8; border-left:4px solid var(--gold); padding:10px 12px; border-radius:6px; font-size:14px; margin-bottom:12px; }
+  .msg { padding:10px 12px; border-radius:10px; margin:8px 0; white-space:pre-wrap; font-size:15px; }
+  .u { background:var(--navy); color:#fff; margin-left:18%; } .a { background:#fff; border:1px solid var(--line); margin-right:12%; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; } .chips button { background:#fff; border:1px solid var(--line); color:var(--navy); font-weight:500; font-size:13px; padding:7px 10px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div><b>GAVALTER</b><small>MIND &middot; PRIVATE</small></div>
+  <button id="signout" class="ghost hide">Sign out</button>
+</header>
+<main>
+  <section id="v-login" class="card hide">
+    <h2>Sign in</h2>
+    <p class="note">Private area for the GAVALTER owner. Uses your admin email, password and 6-digit code.</p>
+    <form id="f-login">
+      <label for="em">Email</label><input id="em" type="email" autocomplete="username" required />
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required />
+      <div class="err hide" id="e-login"></div>
+      <p><button class="primary" id="b-login" style="width:100%">Continue</button></p>
+    </form>
+  </section>
+
+  <section id="v-code" class="card hide">
+    <h2>Two-factor code</h2>
+    <p class="note">Enter the 6-digit code from your authenticator app.</p>
+    <form id="f-code">
+      <label for="cd">Code</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required />
+      <div class="err hide" id="e-code"></div>
+      <p><button class="primary" style="width:100%">Verify</button></p>
+    </form>
+  </section>
+
+  <section id="v-app" class="hide">
+    <div class="tabs"><button id="t-notes" class="on">Notes</button><button id="t-ask">Ask the Mind</button></div>
+
+    <div id="p-notes">
+      <div class="row" style="margin-bottom:12px">
+        <input id="q" placeholder="Search notes" style="flex:1;min-width:140px" />
+        <select id="cat" style="width:auto"><option value="">All</option></select>
+        <button id="add" class="primary">+ Add</button>
+      </div>
+      <div id="form" class="card hide">
+        <h2 id="form-h">New note</h2>
+        <label for="n-cat">Category</label>
+        <select id="n-cat"></select>
+        <label for="n-title">Title</label><input id="n-title" maxlength="160" />
+        <label for="n-body">Note</label><textarea id="n-body"></textarea>
+        <label class="row" style="font-weight:500"><input type="checkbox" id="n-pin" style="width:auto" /> Pinned (always shown first)</label>
+        <div class="err hide" id="e-note"></div>
+        <div class="row" style="margin-top:12px"><button id="n-save" class="primary">Save</button><button id="n-cancel" class="ghost">Cancel</button></div>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div id="p-ask" class="hide">
+      <div id="status" class="banner hide"></div>
+      <div id="chat"></div>
+      <div class="chips" id="chips"></div>
+      <textarea id="ask" placeholder="Ask about GAVALTER, or ask for a draft message"></textarea>
+      <p><button id="send" class="primary" style="width:100%">Send</button></p>
+      <p class="note">The Mind only knows what is in your Notes. Keep them up to date and it gets better.</p>
+    </div>
+  </section>
+</main>
+<script src="/mind/mind.js"></script>
+</body>
+</html>

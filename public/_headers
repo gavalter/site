@@ -8,3 +8,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/mind/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
